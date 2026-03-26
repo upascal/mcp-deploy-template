@@ -1,0 +1,26 @@
+{
+  // Update "name" to match your worker name in mcp-deploy.json
+  "name": "my-mcp-server",
+  "main": "src/index.ts",
+  "compatibility_date": "2025-01-01",
+  "compatibility_flags": ["nodejs_compat"],
+
+  "durable_objects": {
+    "bindings": [
+      {
+        // Must match durableObjectBinding in mcp-deploy.json
+        "name": "MCP_OBJECT",
+        // Must match durableObjectClassName in mcp-deploy.json
+        "class_name": "MyMCP"
+      }
+    ]
+  },
+
+  "migrations": [
+    {
+      // Must match migrationTag in mcp-deploy.json
+      "tag": "v1",
+      "new_sqlite_classes": ["MyMCP"]
+    }
+  ]
+}

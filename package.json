@@ -1,0 +1,12 @@
+{
+  "name": "my-mcp-server",
+  "version": "0.1.0",
+  "private": true,
+  "description": "MCP server built with mcp-deploy-template",
+  "workspaces": ["packages/*"],
+  "scripts": {
+    "dev": "npm run dev --workspace=packages/deploy",
+    "build:worker": "cd packages/deploy && npm run build",
+    "release": "npm run build:worker && cp packages/deploy/dist/worker.mjs ./worker.mjs && cp mcp-deploy.json ./mcp-deploy.json"
+  }
+}
